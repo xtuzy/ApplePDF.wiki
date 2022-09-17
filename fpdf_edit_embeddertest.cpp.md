@@ -2083,6 +2083,7 @@ TEST_F(FPDFEditEmbedderTest, InsertAndRemoveLargeFile) {
 }
 ```
 ### AddAndRemovePaths
+```
 TEST_F(FPDFEditEmbedderTest, AddAndRemovePaths) {
   // Start with a blank page.
   FPDF_PAGE page = FPDFPage_New(CreateNewDocument(), 0, 612, 792);
