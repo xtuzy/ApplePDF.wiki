@@ -1,7 +1,7 @@
 // Copyright 2016 PDFium Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-
+```
 #include <memory>
 #include <string>
 #include <utility>
@@ -90,8 +90,13 @@ const char kRedRectangleChecksum[] = "66d02eaa6181e2c069ce2ea99beda497";
 const char kEmbeddedImage33Checksum[] = "cb3637934bb3b95a6e4ae1ea9eb9e56e";
 
 }  // namespace
-
+```
+//开始这个测试类
+```
 class FPDFEditEmbedderTest : public EmbedderTest {
+```
+
+```
  protected:
   FPDF_DOCUMENT CreateNewDocument() {
     CreateEmptyDocumentWithoutFormFillEnvironment();
@@ -202,7 +207,8 @@ class FPDFEditEmbedderTest : public EmbedderTest {
  private:
   CPDF_Document* cpdf_doc_;
 };
-
+```
+```
 namespace {
 
 const char kExpectedPDF[] =
@@ -244,7 +250,9 @@ const char kExpectedPDF[] =
     "%%EOF\r\n";
 
 }  // namespace
-
+```
+//测试嵌入NotoSansSCFont
+```
 TEST_F(FPDFEditEmbedderTest, EmbedNotoSansSCFont) {
   CreateEmptyDocument();
   ScopedFPDFPage page(FPDFPage_New(document(), 0, 400, 400));
@@ -288,7 +296,7 @@ TEST_F(FPDFEditEmbedderTest, EmbedNotoSansSCFont) {
   ASSERT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
   VerifySavedDocument(400, 400, kChecksum);
 }
-
+```
 TEST_F(FPDFEditEmbedderTest, EmbedNotoSansSCFontWithCharcodes) {
   CreateEmptyDocument();
   ScopedFPDFPage page(FPDFPage_New(document(), 0, 400, 400));
