@@ -91,7 +91,7 @@ const char kEmbeddedImage33Checksum[] = "cb3637934bb3b95a6e4ae1ea9eb9e56e";
 
 }  // namespace
 ```
-### //开始这个测试类
+### 开始这个测试类
 ```
 class FPDFEditEmbedderTest : public EmbedderTest {
 ```
@@ -251,7 +251,7 @@ const char kExpectedPDF[] =
 
 }  // namespace
 ```
-### //测试嵌入NotoSansSCFont
+### 测试嵌入NotoSansSCFont
 ```
 TEST_F(FPDFEditEmbedderTest, EmbedNotoSansSCFont) {
   CreateEmptyDocument();
@@ -297,6 +297,8 @@ TEST_F(FPDFEditEmbedderTest, EmbedNotoSansSCFont) {
   VerifySavedDocument(400, 400, kChecksum);
 }
 ```
+### 嵌入NotoSansSCFontWithCharcodes
+```
 TEST_F(FPDFEditEmbedderTest, EmbedNotoSansSCFontWithCharcodes) {
   CreateEmptyDocument();
   ScopedFPDFPage page(FPDFPage_New(document(), 0, 400, 400));
@@ -341,6 +343,9 @@ TEST_F(FPDFEditEmbedderTest, EmbedNotoSansSCFontWithCharcodes) {
   ASSERT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
   VerifySavedDocument(400, 400, kChecksum);
 }
+```
+### 创建空的
+```
 
 TEST_F(FPDFEditEmbedderTest, EmptyCreation) {
   CreateEmptyDocument();
@@ -354,7 +359,9 @@ TEST_F(FPDFEditEmbedderTest, EmptyCreation) {
                                kExpectedPDF, sizeof(kExpectedPDF))));
   FPDF_ClosePage(page);
 }
-
+```
+### RasterizePDF
+```
 // Regression test for https://crbug.com/667012
 TEST_F(FPDFEditEmbedderTest, RasterizePDF) {
   const char kAllBlackMd5sum[] = "5708fc5c4a8bd0abde99c8e8f0390615";
@@ -394,7 +401,9 @@ TEST_F(FPDFEditEmbedderTest, RasterizePDF) {
   EXPECT_GT(GetString().size(), 923u);
   VerifySavedDocument(612, 792, kAllBlackMd5sum);
 }
-
+```
+### AddPaths
+```
 TEST_F(FPDFEditEmbedderTest, AddPaths) {
   // Start with a blank page
   FPDF_PAGE page = FPDFPage_New(CreateNewDocument(), 0, 612, 792);
@@ -571,7 +580,9 @@ TEST_F(FPDFEditEmbedderTest, AddPaths) {
   // Render the saved result
   VerifySavedDocument(612, 792, kLastChecksum);
 }
-
+```
+### ClipPath
+```
 TEST_F(FPDFEditEmbedderTest, ClipPath) {
   // Load document with a clipped rectangle.
   ASSERT_TRUE(OpenDocument("clip_path.pdf"));
@@ -667,7 +678,9 @@ TEST_F(FPDFEditEmbedderTest, ClipPath) {
 
   UnloadPage(page);
 }
-
+```
+### BUG_1399
+```
 TEST_F(FPDFEditEmbedderTest, BUG_1399) {
   // Load document with a clipped rectangle.
   ASSERT_TRUE(OpenDocument("bug_1399.pdf"));
@@ -706,7 +719,9 @@ TEST_F(FPDFEditEmbedderTest, BUG_1399) {
 
   UnloadPage(page);
 }
-
+```
+### BUG_1549
+```
 TEST_F(FPDFEditEmbedderTest, BUG_1549) {
   static const char kOriginalChecksum[] = "126366fb95e6caf8ea196780075b22b2";
   static const char kRemovedChecksum[] = "6ec2f27531927882624b37bc7d8e12f4";
@@ -736,7 +751,9 @@ TEST_F(FPDFEditEmbedderTest, BUG_1549) {
   // TODO(crbug.com/pdfium/1549): Should be `kRemovedChecksum`.
   VerifySavedDocument(100, 150, "4f9889cd5993db20f1ab37d677ac8d26");
 }
-
+```
+### SetText
+```
 TEST_F(FPDFEditEmbedderTest, SetText) {
   // Load document with some text.
   ASSERT_TRUE(OpenDocument("hello_world.pdf"));
@@ -789,7 +806,9 @@ TEST_F(FPDFEditEmbedderTest, SetText) {
   CloseSavedPage(saved_page);
   CloseSavedDocument();
 }
-
+```
+### SetCharcodesBadParams
+```
 TEST_F(FPDFEditEmbedderTest, SetCharcodesBadParams) {
   ASSERT_TRUE(OpenDocument("hello_world.pdf"));
   FPDF_PAGE page = LoadPage(0);
@@ -808,7 +827,9 @@ TEST_F(FPDFEditEmbedderTest, SetCharcodesBadParams) {
 
   UnloadPage(page);
 }
-
+```
+### SetTextKeepClippingPath
+```
 TEST_F(FPDFEditEmbedderTest, SetTextKeepClippingPath) {
   // Load document with some text, with parts clipped.
   ASSERT_TRUE(OpenDocument("bug_1558.pdf"));
@@ -881,7 +902,9 @@ TEST_F(FPDFEditEmbedderTest, SetTextKeepClippingPath) {
   CloseSavedPage(saved_page);
   CloseSavedDocument();
 }
-
+```
+### BUG_1574
+```
 TEST_F(FPDFEditEmbedderTest, BUG_1574) {
   // Load document with some text within a clipping path.
   ASSERT_TRUE(OpenDocument("bug_1574.pdf"));
@@ -946,7 +969,9 @@ TEST_F(FPDFEditEmbedderTest, BUG_1574) {
   CloseSavedPage(saved_page);
   CloseSavedDocument();
 }
-
+```
+### RemovePageObject
+```
 TEST_F(FPDFEditEmbedderTest, RemovePageObject) {
   // Load document with some text.
   ASSERT_TRUE(OpenDocument("hello_world.pdf"));
@@ -975,7 +1000,8 @@ TEST_F(FPDFEditEmbedderTest, RemovePageObject) {
   UnloadPage(page);
   FPDFPageObj_Destroy(page_object);
 }
-
+```
+```
 void CheckMarkCounts(FPDF_PAGE page,
                      int start_from,
                      int expected_object_count,
@@ -1077,7 +1103,9 @@ void CheckMarkCounts(FPDF_PAGE page,
   EXPECT_EQ(expected_greater_than_ten_count, greater_than_ten_count);
   EXPECT_EQ(expected_bounds_count, bounds_count);
 }
-
+```
+### ReadMarkedObjectsIndirectDict
+```
 TEST_F(FPDFEditEmbedderTest, ReadMarkedObjectsIndirectDict) {
   // Load document with some text marked with an indirect property.
   ASSERT_TRUE(OpenDocument("text_in_page_marked_indirect.pdf"));
@@ -1088,7 +1116,9 @@ TEST_F(FPDFEditEmbedderTest, ReadMarkedObjectsIndirectDict) {
 
   UnloadPage(page);
 }
-
+```
+### RemoveMarkedObjectsPrime
+```
 TEST_F(FPDFEditEmbedderTest, RemoveMarkedObjectsPrime) {
   // Load document with some text.
   ASSERT_TRUE(OpenDocument("text_in_page_marked.pdf"));
@@ -1188,7 +1218,9 @@ TEST_F(FPDFEditEmbedderTest, RemoveMarkedObjectsPrime) {
   CloseSavedPage(saved_page);
   CloseSavedDocument();
 }
-
+```
+### RemoveMarks
+```
 TEST_F(FPDFEditEmbedderTest, RemoveMarks) {
   // Load document with some text.
   ASSERT_TRUE(OpenDocument("text_in_page_marked.pdf"));
@@ -1242,7 +1274,9 @@ TEST_F(FPDFEditEmbedderTest, RemoveMarks) {
   CloseSavedPage(saved_page);
   CloseSavedDocument();
 }
-
+```
+### RemoveMarkParam
+```
 TEST_F(FPDFEditEmbedderTest, RemoveMarkParam) {
   // Load document with some text.
   ASSERT_TRUE(OpenDocument("text_in_page_marked.pdf"));
@@ -1327,7 +1361,9 @@ TEST_F(FPDFEditEmbedderTest, RemoveMarkParam) {
   CloseSavedPage(saved_page);
   CloseSavedDocument();
 }
-
+```
+### MaintainMarkedObjects
+```
 TEST_F(FPDFEditEmbedderTest, MaintainMarkedObjects) {
   // Load document with some text.
   ASSERT_TRUE(OpenDocument("text_in_page_marked.pdf"));
@@ -1359,7 +1395,9 @@ TEST_F(FPDFEditEmbedderTest, MaintainMarkedObjects) {
   CloseSavedPage(saved_page);
   CloseSavedDocument();
 }
-
+```
+### MaintainIndirectMarkedObjects
+```
 TEST_F(FPDFEditEmbedderTest, MaintainIndirectMarkedObjects) {
   // Load document with some text.
   ASSERT_TRUE(OpenDocument("text_in_page_marked_indirect.pdf"));
@@ -1391,7 +1429,9 @@ TEST_F(FPDFEditEmbedderTest, MaintainIndirectMarkedObjects) {
   CloseSavedPage(saved_page);
   CloseSavedDocument();
 }
-
+```
+### RemoveExistingPageObject
+```
 TEST_F(FPDFEditEmbedderTest, RemoveExistingPageObject) {
   // Load document with some text.
   ASSERT_TRUE(OpenDocument("hello_world.pdf"));
@@ -1421,7 +1461,9 @@ TEST_F(FPDFEditEmbedderTest, RemoveExistingPageObject) {
   CloseSavedPage(saved_page);
   CloseSavedDocument();
 }
-
+```
+### RemoveExistingPageObjectSplitStreamsNotLonely
+```
 TEST_F(FPDFEditEmbedderTest, RemoveExistingPageObjectSplitStreamsNotLonely) {
   // Load document with some text.
   ASSERT_TRUE(OpenDocument("hello_world_split_streams.pdf"));
@@ -1473,7 +1515,9 @@ TEST_F(FPDFEditEmbedderTest, RemoveExistingPageObjectSplitStreamsNotLonely) {
   CloseSavedPage(saved_page);
   CloseSavedDocument();
 }
-
+```
+### RemoveExistingPageObjectSplitStreamsLonely
+```
 TEST_F(FPDFEditEmbedderTest, RemoveExistingPageObjectSplitStreamsLonely) {
   // Load document with some text.
   ASSERT_TRUE(OpenDocument("hello_world_split_streams.pdf"));
@@ -1514,7 +1558,9 @@ TEST_F(FPDFEditEmbedderTest, RemoveExistingPageObjectSplitStreamsLonely) {
   CloseSavedPage(saved_page);
   CloseSavedDocument();
 }
-
+```
+### GetContentStream
+```
 TEST_F(FPDFEditEmbedderTest, GetContentStream) {
   // Load document with some text split across streams.
   ASSERT_TRUE(OpenDocument("split_streams.pdf"));
@@ -1540,7 +1586,9 @@ TEST_F(FPDFEditEmbedderTest, GetContentStream) {
 
   UnloadPage(page);
 }
-
+```
+### RemoveAllFromStream
+```
 TEST_F(FPDFEditEmbedderTest, RemoveAllFromStream) {
   // Load document with some text split across streams.
   ASSERT_TRUE(OpenDocument("split_streams.pdf"));
@@ -1645,7 +1693,9 @@ TEST_F(FPDFEditEmbedderTest, RemoveAllFromStream) {
   CloseSavedPage(saved_page);
   CloseSavedDocument();
 }
-
+```
+### RemoveAllFromSingleStream
+```
 TEST_F(FPDFEditEmbedderTest, RemoveAllFromSingleStream) {
   // Load document with a single stream.
   ASSERT_TRUE(OpenDocument("hello_world.pdf"));
@@ -1699,7 +1749,9 @@ TEST_F(FPDFEditEmbedderTest, RemoveAllFromSingleStream) {
   CloseSavedPage(saved_page);
   CloseSavedDocument();
 }
-
+```
+### RemoveFirstFromSingleStream
+```
 TEST_F(FPDFEditEmbedderTest, RemoveFirstFromSingleStream) {
   // Load document with a single stream.
   ASSERT_TRUE(OpenDocument("hello_world.pdf"));
@@ -1761,7 +1813,9 @@ TEST_F(FPDFEditEmbedderTest, RemoveFirstFromSingleStream) {
   CloseSavedPage(saved_page);
   CloseSavedDocument();
 }
-
+```
+### RemoveLastFromSingleStream
+```
 TEST_F(FPDFEditEmbedderTest, RemoveLastFromSingleStream) {
   // Load document with a single stream.
   ASSERT_TRUE(OpenDocument("hello_world.pdf"));
@@ -1824,7 +1878,9 @@ TEST_F(FPDFEditEmbedderTest, RemoveLastFromSingleStream) {
   CloseSavedPage(saved_page);
   CloseSavedDocument();
 }
-
+```
+### RemoveAllFromMultipleStreams
+```
 TEST_F(FPDFEditEmbedderTest, RemoveAllFromMultipleStreams) {
   // Load document with some text.
   ASSERT_TRUE(OpenDocument("hello_world_split_streams.pdf"));
@@ -1876,7 +1932,9 @@ TEST_F(FPDFEditEmbedderTest, RemoveAllFromMultipleStreams) {
   CloseSavedPage(saved_page);
   CloseSavedDocument();
 }
-
+```
+### InsertPageObjectAndSave
+```
 TEST_F(FPDFEditEmbedderTest, InsertPageObjectAndSave) {
   // Load document with some text.
   ASSERT_TRUE(OpenDocument("hello_world.pdf"));
@@ -1906,7 +1964,8 @@ TEST_F(FPDFEditEmbedderTest, InsertPageObjectAndSave) {
   CloseSavedPage(saved_page);
   CloseSavedDocument();
 }
-
+```
+### InsertPageObjectEditAndSave
 TEST_F(FPDFEditEmbedderTest, InsertPageObjectEditAndSave) {
   // Load document with some text.
   ASSERT_TRUE(OpenDocument("hello_world.pdf"));
@@ -1940,7 +1999,8 @@ TEST_F(FPDFEditEmbedderTest, InsertPageObjectEditAndSave) {
   CloseSavedPage(saved_page);
   CloseSavedDocument();
 }
-
+```
+### InsertAndRemoveLargeFile
 TEST_F(FPDFEditEmbedderTest, InsertAndRemoveLargeFile) {
   const int kOriginalObjectCount = 600;
 
@@ -2021,7 +2081,8 @@ TEST_F(FPDFEditEmbedderTest, InsertAndRemoveLargeFile) {
   CloseSavedPage(saved_page);
   CloseSavedDocument();
 }
-
+```
+### AddAndRemovePaths
 TEST_F(FPDFEditEmbedderTest, AddAndRemovePaths) {
   // Start with a blank page.
   FPDF_PAGE page = FPDFPage_New(CreateNewDocument(), 0, 612, 792);
@@ -2062,7 +2123,9 @@ TEST_F(FPDFEditEmbedderTest, AddAndRemovePaths) {
   FPDF_ClosePage(page);
   FPDFPageObj_Destroy(red_rect);
 }
-
+```
+### PathsPoints
+```
 TEST_F(FPDFEditEmbedderTest, PathsPoints) {
   CreateNewDocument();
   FPDF_PAGEOBJECT img = FPDFPageObj_NewImageObj(document());
@@ -2089,7 +2152,9 @@ TEST_F(FPDFEditEmbedderTest, PathsPoints) {
 
   FPDFPageObj_Destroy(img);
 }
-
+```
+### PathOnTopOfText
+```
 TEST_F(FPDFEditEmbedderTest, PathOnTopOfText) {
   // Load document with some text
   ASSERT_TRUE(OpenDocument("hello_world.pdf"));
@@ -2127,7 +2192,9 @@ TEST_F(FPDFEditEmbedderTest, PathOnTopOfText) {
   CompareBitmap(bitmap.get(), 200, 200, kChecksum);
   UnloadPage(page);
 }
-
+```
+### EditOverExistingContent
+```
 TEST_F(FPDFEditEmbedderTest, EditOverExistingContent) {
   // Load document with existing content
   ASSERT_TRUE(OpenDocument("bug_717.pdf"));
@@ -2196,7 +2263,9 @@ TEST_F(FPDFEditEmbedderTest, EditOverExistingContent) {
   // Render the saved result
   VerifySavedDocument(612, 792, kLastChecksum);
 }
-
+```
+### MAYBE_AddStrokedPaths
+```
 // TODO(crbug.com/pdfium/1651): Fix this issue and enable the test for Skia.
 #if defined(_SKIA_SUPPORT_)
 #define MAYBE_AddStrokedPaths DISABLED_AddStrokedPaths
@@ -2271,7 +2340,9 @@ TEST_F(FPDFEditEmbedderTest, MAYBE_AddStrokedPaths) {
   }
   FPDF_ClosePage(page);
 }
-
+```
+### AddStandardFontText
+```
 // Tests adding text from standard font using FPDFPageObj_NewTextObj.
 TEST_F(FPDFEditEmbedderTest, AddStandardFontText) {
   // Start with a blank page
@@ -2371,7 +2442,9 @@ TEST_F(FPDFEditEmbedderTest, AddStandardFontText) {
   // TODO(npm): Why are there issues with text rotated by 90 degrees?
   // TODO(npm): FPDF_SaveAsCopy not giving the desired result after this.
 }
-
+```
+### AddStandardFontTextOfSizeZero
+```
 TEST_F(FPDFEditEmbedderTest, AddStandardFontTextOfSizeZero) {
   // Start with a blank page
   ScopedFPDFPage page(FPDFPage_New(CreateNewDocument(), 0, 612, 792));
@@ -2399,7 +2472,9 @@ TEST_F(FPDFEditEmbedderTest, AddStandardFontTextOfSizeZero) {
     VerifySavedDocument(612, 792, pdfium::kBlankPage612By792Checksum);
   }
 }
-
+```
+### GetTextRenderMode
+```
 TEST_F(FPDFEditEmbedderTest, GetTextRenderMode) {
   ASSERT_TRUE(OpenDocument("text_render_mode.pdf"));
   FPDF_PAGE page = LoadPage(0);
@@ -2417,7 +2492,9 @@ TEST_F(FPDFEditEmbedderTest, GetTextRenderMode) {
 
   UnloadPage(page);
 }
-
+```
+### SetTextRenderMode
+```
 TEST_F(FPDFEditEmbedderTest, SetTextRenderMode) {
 #if defined(_SKIA_SUPPORT_) || defined(_SKIA_SUPPORT_PATHS_)
   const char kOriginalChecksum[] = "4960c720a6cdb7b2b16be809cce58aff";
@@ -2497,7 +2574,9 @@ TEST_F(FPDFEditEmbedderTest, SetTextRenderMode) {
     CloseSavedDocument();
   }
 }
-
+```
+### TextFontProperties
+```
 TEST_F(FPDFEditEmbedderTest, TextFontProperties) {
   // bad object tests
   EXPECT_FALSE(FPDFTextObj_GetFont(nullptr));
@@ -2575,7 +2654,9 @@ TEST_F(FPDFEditEmbedderTest, TextFontProperties) {
 
   UnloadPage(page);
 }
-
+```
+### GlyphPaths
+```
 TEST_F(FPDFEditEmbedderTest, GlyphPaths) {
   // bad glyphpath
   EXPECT_EQ(-1, FPDFGlyphPath_CountGlyphSegments(nullptr));
@@ -2605,7 +2686,9 @@ TEST_F(FPDFEditEmbedderTest, GlyphPaths) {
 
   UnloadPage(page);
 }
-
+```
+###  FormGetObjects
+```
 TEST_F(FPDFEditEmbedderTest, FormGetObjects) {
   ASSERT_TRUE(OpenDocument("form_object.pdf"));
   FPDF_PAGE page = LoadPage(0);
@@ -2655,7 +2738,9 @@ TEST_F(FPDFEditEmbedderTest, FormGetObjects) {
 
   UnloadPage(page);
 }
-
+```
+### ModifyFormObject
+```
 TEST_F(FPDFEditEmbedderTest, ModifyFormObject) {
 #if defined(_SKIA_SUPPORT_) || defined(_SKIA_SUPPORT_PATHS_)
   const char kOrigChecksum[] = "6332486c11a830d52163e453cac3f0f7";
@@ -2699,7 +2784,9 @@ TEST_F(FPDFEditEmbedderTest, ModifyFormObject) {
 
   UnloadPage(page);
 }
-
+```
+###  AddStandardFontText2
+```
 // Tests adding text from standard font using FPDFText_LoadStandardFont.
 TEST_F(FPDFEditEmbedderTest, AddStandardFontText2) {
   // Start with a blank page
@@ -2720,7 +2807,9 @@ TEST_F(FPDFEditEmbedderTest, AddStandardFontText2) {
   ScopedFPDFBitmap page_bitmap = RenderPage(page.get());
   CompareBitmap(page_bitmap.get(), 612, 792, kBottomTextChecksum);
 }
-
+```
+### LoadStandardFonts
+```
 TEST_F(FPDFEditEmbedderTest, LoadStandardFonts) {
   CreateNewDocument();
   static constexpr const char* kStandardFontNames[] = {
@@ -2761,7 +2850,9 @@ TEST_F(FPDFEditEmbedderTest, LoadStandardFonts) {
                        << " should not be considered a standard font.";
   }
 }
-
+```
+### GraphicsData
+```
 TEST_F(FPDFEditEmbedderTest, GraphicsData) {
   // New page
   ScopedFPDFPage page(FPDFPage_New(CreateNewDocument(), 0, 612, 792));
@@ -2814,7 +2905,9 @@ TEST_F(FPDFEditEmbedderTest, GraphicsData) {
   EXPECT_TRUE(FPDFPage_GenerateContent(page.get()));
   EXPECT_EQ(4u, graphics_dict->size());
 }
-
+```
+### DoubleGeneratin
+```
 TEST_F(FPDFEditEmbedderTest, DoubleGenerating) {
   // Start with a blank page
   FPDF_PAGE page = FPDFPage_New(CreateNewDocument(), 0, 612, 792);
@@ -2880,7 +2973,9 @@ TEST_F(FPDFEditEmbedderTest, DoubleGenerating) {
   EXPECT_EQ(1u, font_dict->size());
   FPDF_ClosePage(page);
 }
-
+```
+### LoadSimpleType1Font
+```
 TEST_F(FPDFEditEmbedderTest, LoadSimpleType1Font) {
   CreateNewDocument();
   // TODO(npm): use other fonts after disallowing loading any font as any type
@@ -2910,7 +3005,9 @@ TEST_F(FPDFEditEmbedderTest, LoadSimpleType1Font) {
   EXPECT_EQ(500, widths_array->GetNumberAt(223));
   CheckFontDescriptor(font_dict, FPDF_FONT_TYPE1, true, false, span);
 }
-
+```
+### LoadSimpleTrueTypeFont
+```
 TEST_F(FPDFEditEmbedderTest, LoadSimpleTrueTypeFont) {
   CreateNewDocument();
   RetainPtr<CPDF_Font> stock_font =
@@ -2939,7 +3036,9 @@ TEST_F(FPDFEditEmbedderTest, LoadSimpleTrueTypeFont) {
   EXPECT_EQ(600, widths_array->GetNumberAt(223));
   CheckFontDescriptor(font_dict, FPDF_FONT_TRUETYPE, false, false, span);
 }
-
+```
+### LoadCIDType0Font
+```
 TEST_F(FPDFEditEmbedderTest, LoadCIDType0Font) {
   CreateNewDocument();
   RetainPtr<CPDF_Font> stock_font =
@@ -2987,7 +3086,9 @@ TEST_F(FPDFEditEmbedderTest, LoadCIDType0Font) {
   EXPECT_GT(widths_array->size(), 1u);
   CheckCompositeFontWidths(widths_array, typed_font);
 }
-
+```
+### LoadCIDType2Font
+```
 TEST_F(FPDFEditEmbedderTest, LoadCIDType2Font) {
   CreateNewDocument();
   RetainPtr<CPDF_Font> stock_font =
@@ -3028,7 +3129,9 @@ TEST_F(FPDFEditEmbedderTest, LoadCIDType2Font) {
   ASSERT_TRUE(widths_array);
   CheckCompositeFontWidths(widths_array, typed_font);
 }
-
+```
+### NormalizeNegativeRotation
+```
 TEST_F(FPDFEditEmbedderTest, NormalizeNegativeRotation) {
   // Load document with a -90 degree rotation
   ASSERT_TRUE(OpenDocument("bug_713197.pdf"));
@@ -3038,7 +3141,9 @@ TEST_F(FPDFEditEmbedderTest, NormalizeNegativeRotation) {
   EXPECT_EQ(3, FPDFPage_GetRotation(page));
   UnloadPage(page);
 }
-
+```
+### AddTrueTypeFontText
+```
 TEST_F(FPDFEditEmbedderTest, AddTrueTypeFontText) {
   // Start with a blank page
   FPDF_PAGE page = FPDFPage_New(CreateNewDocument(), 0, 612, 792);
@@ -3089,7 +3194,9 @@ TEST_F(FPDFEditEmbedderTest, AddTrueTypeFontText) {
 
   VerifySavedDocument(612, 792, kInsertTrueTypeChecksum);
 }
-
+```
+### TransformAnnot
+```
 TEST_F(FPDFEditEmbedderTest, TransformAnnot) {
   // Open a file with one annotation and load its first page.
   ASSERT_TRUE(OpenDocument("annotation_highlight_long_content.pdf"));
@@ -3108,7 +3215,9 @@ TEST_F(FPDFEditEmbedderTest, TransformAnnot) {
   }
   UnloadPage(page);
 }
-
+```
+### AddCIDFontText
+```
 // TODO(npm): Add tests using Japanese fonts in other OS.
 #if defined(OS_LINUX) || defined(OS_CHROMEOS)
 TEST_F(FPDFEditEmbedderTest, AddCIDFontText) {
@@ -3167,6 +3276,9 @@ TEST_F(FPDFEditEmbedderTest, AddCIDFontText) {
 
   VerifySavedDocument(612, 792, md5);
 }
+```
+### MAYBE_SaveAndRender
+```
 #endif  // defined(OS_LINUX) || defined(OS_CHROMEOS)
 
 // TODO(crbug.com/pdfium/1651): Fix this issue and enable the test for Skia.
@@ -3209,7 +3321,9 @@ TEST_F(FPDFEditEmbedderTest, MAYBE_SaveAndRender) {
 
   VerifySavedDocument(612, 792, kChecksum);
 }
-
+```
+### AddMark
+```
 TEST_F(FPDFEditEmbedderTest, AddMark) {
   // Load document with some text.
   ASSERT_TRUE(OpenDocument("text_in_page_marked.pdf"));
@@ -3242,7 +3356,9 @@ TEST_F(FPDFEditEmbedderTest, AddMark) {
   CloseSavedPage(saved_page);
   CloseSavedDocument();
 }
-
+```
+### AddMarkCompressedStream
+```
 TEST_F(FPDFEditEmbedderTest, AddMarkCompressedStream) {
   // Load document with some text in a compressed stream.
   ASSERT_TRUE(OpenDocument("hello_world_compressed_stream.pdf"));
@@ -3289,7 +3405,9 @@ TEST_F(FPDFEditEmbedderTest, AddMarkCompressedStream) {
   CloseSavedPage(saved_page);
   CloseSavedDocument();
 }
-
+```
+### SetMarkParam
+```
 TEST_F(FPDFEditEmbedderTest, SetMarkParam) {
   // Load document with some text.
   ASSERT_TRUE(OpenDocument("text_in_page_marked.pdf"));
@@ -3354,7 +3472,9 @@ TEST_F(FPDFEditEmbedderTest, SetMarkParam) {
   CloseSavedPage(saved_page);
   CloseSavedDocument();
 }
-
+```
+### AddMarkedText
+```
 TEST_F(FPDFEditEmbedderTest, AddMarkedText) {
   // Start with a blank page.
   FPDF_PAGE page = FPDFPage_New(CreateNewDocument(), 0, 612, 792);
@@ -3465,7 +3585,9 @@ TEST_F(FPDFEditEmbedderTest, AddMarkedText) {
   CloseSavedPage(saved_page);
   CloseSavedDocument();
 }
-
+```
+###  MarkGetName
+```
 TEST_F(FPDFEditEmbedderTest, MarkGetName) {
   ASSERT_TRUE(OpenDocument("text_in_page_marked.pdf"));
   FPDF_PAGE page = LoadPage(0);
@@ -3498,7 +3620,9 @@ TEST_F(FPDFEditEmbedderTest, MarkGetName) {
 
   UnloadPage(page);
 }
-
+```
+### MarkGetParamK
+```
 TEST_F(FPDFEditEmbedderTest, MarkGetParamKey) {
   ASSERT_TRUE(OpenDocument("text_in_page_marked.pdf"));
   FPDF_PAGE page = LoadPage(0);
@@ -3538,7 +3662,9 @@ TEST_F(FPDFEditEmbedderTest, MarkGetParamKey) {
 
   UnloadPage(page);
 }
-
+```
+### MarkGetIntParam
+```
 TEST_F(FPDFEditEmbedderTest, MarkGetIntParam) {
   ASSERT_TRUE(OpenDocument("text_in_page_marked.pdf"));
   FPDF_PAGE page = LoadPage(0);
@@ -3574,7 +3700,9 @@ TEST_F(FPDFEditEmbedderTest, MarkGetIntParam) {
 
   UnloadPage(page);
 }
-
+```
+### MarkGetStringParam
+```
 TEST_F(FPDFEditEmbedderTest, MarkGetStringParam) {
   ASSERT_TRUE(OpenDocument("text_in_page_marked.pdf"));
   FPDF_PAGE page = LoadPage(0);
@@ -3622,7 +3750,9 @@ TEST_F(FPDFEditEmbedderTest, MarkGetStringParam) {
 
   UnloadPage(page);
 }
-
+```
+### GetBitmap
+```
 TEST_F(FPDFEditEmbedderTest, GetBitmap) {
   ASSERT_TRUE(OpenDocument("embedded_images.pdf"));
   FPDF_PAGE page = LoadPage(0);
@@ -3683,7 +3813,9 @@ TEST_F(FPDFEditEmbedderTest, GetBitmap) {
 
   UnloadPage(page);
 }
-
+```
+### GetBitmapIgnoresSetMatrix
+```
 TEST_F(FPDFEditEmbedderTest, GetBitmapIgnoresSetMatrix) {
   ASSERT_TRUE(OpenDocument("embedded_images.pdf"));
   FPDF_PAGE page = LoadPage(0);
@@ -3733,7 +3865,9 @@ TEST_F(FPDFEditEmbedderTest, GetBitmapIgnoresSetMatrix) {
 
   UnloadPage(page);
 }
-
+```
+### GetBitmapForJBigImage
+```
 TEST_F(FPDFEditEmbedderTest, GetBitmapForJBigImage) {
   ASSERT_TRUE(OpenDocument("bug_631912.pdf"));
   FPDF_PAGE page = LoadPage(0);
@@ -3751,7 +3885,9 @@ TEST_F(FPDFEditEmbedderTest, GetBitmapForJBigImage) {
 
   UnloadPage(page);
 }
-
+```
+### GetBitmapIgnoresSMask
+```
 TEST_F(FPDFEditEmbedderTest, GetBitmapIgnoresSMask) {
   ASSERT_TRUE(OpenDocument("matte.pdf"));
   FPDF_PAGE page = LoadPage(0);
@@ -3771,7 +3907,9 @@ TEST_F(FPDFEditEmbedderTest, GetBitmapIgnoresSMask) {
 
   UnloadPage(page);
 }
-
+```
+### MAYBE_GetRenderedBitmapHandlesSetMatrix
+```
 // TODO(crbug.com/pdfium/11): Fix this test and enable.
 #if defined(_SKIA_SUPPORT_)
 #define MAYBE_GetRenderedBitmapHandlesSetMatrix \
@@ -3831,7 +3969,9 @@ TEST_F(FPDFEditEmbedderTest, MAYBE_GetRenderedBitmapHandlesSetMatrix) {
 
   UnloadPage(page);
 }
-
+```
+###  MAYBE_GetRenderedBitmapHandlesSMask
+```
 // TODO(crbug.com/pdfium/11): Fix this test and enable.
 #if defined(_SKIA_SUPPORT_)
 #define MAYBE_GetRenderedBitmapHandlesSMask \
@@ -3862,7 +4002,9 @@ TEST_F(FPDFEditEmbedderTest, MAYBE_GetRenderedBitmapHandlesSMask) {
 
   UnloadPage(page);
 }
-
+```
+### GetRenderedBitmapBadParams
+```
 TEST_F(FPDFEditEmbedderTest, GetRenderedBitmapBadParams) {
   ASSERT_TRUE(OpenDocument("embedded_images.pdf"));
   FPDF_PAGE page = LoadPage(0);
@@ -3885,7 +4027,9 @@ TEST_F(FPDFEditEmbedderTest, GetRenderedBitmapBadParams) {
 
   UnloadPage(page);
 }
-
+```
+###  GetImageData
+```
 TEST_F(FPDFEditEmbedderTest, GetImageData) {
   ASSERT_TRUE(OpenDocument("embedded_images.pdf"));
   FPDF_PAGE page = LoadPage(0);
@@ -3935,7 +4079,9 @@ TEST_F(FPDFEditEmbedderTest, GetImageData) {
 
   UnloadPage(page);
 }
-
+```
+###  GetImageMatrix
+```
 TEST_F(FPDFEditEmbedderTest, GetImageMatrix) {
   ASSERT_TRUE(OpenDocument("embedded_images.pdf"));
   FPDF_PAGE page = LoadPage(0);
@@ -4007,7 +4153,9 @@ TEST_F(FPDFEditEmbedderTest, GetImageMatrix) {
 
   UnloadPage(page);
 }
-
+```
+###  DestroyPageObject
+```
 TEST_F(FPDFEditEmbedderTest, DestroyPageObject) {
   FPDF_PAGEOBJECT rect = FPDFPageObj_CreateNewRect(10, 10, 20, 20);
   ASSERT_TRUE(rect);
@@ -4015,7 +4163,9 @@ TEST_F(FPDFEditEmbedderTest, DestroyPageObject) {
   // There should be no memory leaks with a call to FPDFPageObj_Destroy().
   FPDFPageObj_Destroy(rect);
 }
-
+```
+### GetImageFilters
+```
 TEST_F(FPDFEditEmbedderTest, GetImageFilters) {
   ASSERT_TRUE(OpenDocument("embedded_images.pdf"));
   FPDF_PAGE page = LoadPage(0);
@@ -4061,7 +4211,9 @@ TEST_F(FPDFEditEmbedderTest, GetImageFilters) {
 
   UnloadPage(page);
 }
-
+```
+### GetImageMetadata
+```
 TEST_F(FPDFEditEmbedderTest, GetImageMetadata) {
   ASSERT_TRUE(OpenDocument("embedded_images.pdf"));
   FPDF_PAGE page = LoadPage(0);
@@ -4111,7 +4263,9 @@ TEST_F(FPDFEditEmbedderTest, GetImageMetadata) {
 
   UnloadPage(page);
 }
-
+```
+### GetImageMetadataJpxLzw
+```
 TEST_F(FPDFEditEmbedderTest, GetImageMetadataJpxLzw) {
   ASSERT_TRUE(OpenDocument("jpx_lzw.pdf"));
   FPDF_PAGE page = LoadPage(0);
@@ -4132,3 +4286,4 @@ TEST_F(FPDFEditEmbedderTest, GetImageMetadataJpxLzw) {
 
   UnloadPage(page);
 }
+```
