@@ -1580,6 +1580,8 @@ TEST_F(FPDFAnnotEmbedderTest, AddAndModifyText) {
   UnloadPage(page);
 }
 ```
+###  GetSetStringValue
+```
 TEST_F(FPDFAnnotEmbedderTest, GetSetStringValue) {
   // Open a file with four annotations and load its first page.
   ASSERT_TRUE(OpenDocument("annotation_stamp_with_ap.pdf"));
@@ -1671,7 +1673,9 @@ TEST_F(FPDFAnnotEmbedderTest, GetSetStringValue) {
   CloseSavedPage(page);
   CloseSavedDocument();
 }
-
+```
+### GetNumberValue
+```
 TEST_F(FPDFAnnotEmbedderTest, GetNumberValue) {
   // Open a file with four text annotations and load its first page.
   ASSERT_TRUE(OpenDocument("text_form_multiple.pdf"));
@@ -1711,7 +1715,9 @@ TEST_F(FPDFAnnotEmbedderTest, GetNumberValue) {
 
   UnloadPage(page);
 }
-
+```
+### GetSetAP
+```
 TEST_F(FPDFAnnotEmbedderTest, GetSetAP) {
   // Open a file with four annotations and load its first page.
   ASSERT_TRUE(OpenDocument("annotation_stamp_with_ap.pdf"));
@@ -1831,7 +1837,9 @@ TEST_F(FPDFAnnotEmbedderTest, GetSetAP) {
   CloseSavedPage(page);
   CloseSavedDocument();
 }
-
+```
+### RemoveOptionalAP
+```
 TEST_F(FPDFAnnotEmbedderTest, RemoveOptionalAP) {
   // Open a file with four annotations and load its first page.
   ASSERT_TRUE(OpenDocument("annotation_stamp_with_ap.pdf"));
@@ -1866,7 +1874,9 @@ TEST_F(FPDFAnnotEmbedderTest, RemoveOptionalAP) {
 
   UnloadPage(page);
 }
-
+```
+### RemoveRequiredAP
+```
 TEST_F(FPDFAnnotEmbedderTest, RemoveRequiredAP) {
   // Open a file with four annotations and load its first page.
   ASSERT_TRUE(OpenDocument("annotation_stamp_with_ap.pdf"));
@@ -1899,7 +1909,9 @@ TEST_F(FPDFAnnotEmbedderTest, RemoveRequiredAP) {
 
   UnloadPage(page);
 }
-
+```
+### ExtractLinkedAnnotations
+```
 TEST_F(FPDFAnnotEmbedderTest, ExtractLinkedAnnotations) {
   // Open a file with annotations and load its first page.
   ASSERT_TRUE(OpenDocument("annotation_highlight_square_with_ap.pdf"));
@@ -1945,7 +1957,9 @@ TEST_F(FPDFAnnotEmbedderTest, ExtractLinkedAnnotations) {
 
   UnloadPage(page);
 }
-
+```
+### GetFormFieldFlagsTextField
+```
 TEST_F(FPDFAnnotEmbedderTest, GetFormFieldFlagsTextField) {
   // Open file with form text fields.
   ASSERT_TRUE(OpenDocument("text_form_multiple.pdf"));
@@ -1996,7 +2010,9 @@ TEST_F(FPDFAnnotEmbedderTest, GetFormFieldFlagsTextField) {
 
   UnloadPage(page);
 }
-
+```
+### GetFormFieldFlagsComboBox
+```
 TEST_F(FPDFAnnotEmbedderTest, GetFormFieldFlagsComboBox) {
   // Open file with form text fields.
   ASSERT_TRUE(OpenDocument("combobox_form.pdf"));
@@ -2050,7 +2066,9 @@ TEST_F(FPDFAnnotEmbedderTest, GetFormFieldFlagsComboBox) {
 
   UnloadPage(page);
 }
-
+```
+### GetFormAnnotNull
+```
 TEST_F(FPDFAnnotEmbedderTest, GetFormAnnotNull) {
   // Open file with form text fields.
   ASSERT_TRUE(OpenDocument("text_form.pdf"));
@@ -2078,7 +2096,9 @@ TEST_F(FPDFAnnotEmbedderTest, GetFormAnnotNull) {
 
   UnloadPage(page);
 }
-
+```
+### GetFormAnnotAndCheckFlagsTextField
+```
 TEST_F(FPDFAnnotEmbedderTest, GetFormAnnotAndCheckFlagsTextField) {
   // Open file with form text fields.
   ASSERT_TRUE(OpenDocument("text_form_multiple.pdf"));
@@ -2115,7 +2135,9 @@ TEST_F(FPDFAnnotEmbedderTest, GetFormAnnotAndCheckFlagsTextField) {
 
   UnloadPage(page);
 }
-
+```
+### GetFormAnnotAndCheckFlagsComboBox
+```
 TEST_F(FPDFAnnotEmbedderTest, GetFormAnnotAndCheckFlagsComboBox) {
   // Open file with form comboboxes.
   ASSERT_TRUE(OpenDocument("combobox_form.pdf"));
@@ -2175,7 +2197,9 @@ TEST_F(FPDFAnnotEmbedderTest, GetFormAnnotAndCheckFlagsComboBox) {
 
   UnloadPage(page);
 }
-
+```
+### BUG_1206
+```
 TEST_F(FPDFAnnotEmbedderTest, BUG_1206) {
   const char* expected_bitmap = []() {
     if (CFX_DefaultRenderDevice::SkiaIsDefaultRenderer() ||
@@ -2208,7 +2232,9 @@ TEST_F(FPDFAnnotEmbedderTest, BUG_1206) {
 
   UnloadPage(page);
 }
-
+```
+### BUG_1212
+```
 TEST_F(FPDFAnnotEmbedderTest, BUG_1212) {
   ASSERT_TRUE(OpenDocument("hello_world.pdf"));
   FPDF_PAGE page = LoadPage(0);
@@ -2305,7 +2331,9 @@ TEST_F(FPDFAnnotEmbedderTest, BUG_1212) {
     CloseSavedDocument();
   }
 }
-
+```
+###  GetOptionCountCombobox
+```
 TEST_F(FPDFAnnotEmbedderTest, GetOptionCountCombobox) {
   // Open a file with combobox widget annotations and load its first page.
   ASSERT_TRUE(OpenDocument("combobox_form.pdf"));
@@ -2331,7 +2359,9 @@ TEST_F(FPDFAnnotEmbedderTest, GetOptionCountCombobox) {
 
   UnloadPage(page);
 }
-
+```
+###  GetOptionCountListbox
+```
 TEST_F(FPDFAnnotEmbedderTest, GetOptionCountListbox) {
   // Open a file with listbox widget annotations and load its first page.
   ASSERT_TRUE(OpenDocument("listbox_form.pdf"));
@@ -2352,7 +2382,9 @@ TEST_F(FPDFAnnotEmbedderTest, GetOptionCountListbox) {
 
   UnloadPage(page);
 }
-
+```
+### GetOptionCountInvalidAnnotations
+```
 TEST_F(FPDFAnnotEmbedderTest, GetOptionCountInvalidAnnotations) {
   // Open a file with ink annotations and load its first page.
   ASSERT_TRUE(OpenDocument("annotation_ink_multiple.pdf"));
@@ -2374,7 +2406,9 @@ TEST_F(FPDFAnnotEmbedderTest, GetOptionCountInvalidAnnotations) {
 
   UnloadPage(page);
 }
-
+```
+### GetOptionLabelCombobox
+```
 TEST_F(FPDFAnnotEmbedderTest, GetOptionLabelCombobox) {
   // Open a file with combobox widget annotations and load its first page.
   ASSERT_TRUE(OpenDocument("combobox_form.pdf"));
@@ -2430,7 +2464,9 @@ TEST_F(FPDFAnnotEmbedderTest, GetOptionLabelCombobox) {
 
   UnloadPage(page);
 }
-
+```
+### GetOptionLabelListbox
+```
 TEST_F(FPDFAnnotEmbedderTest, GetOptionLabelListbox) {
   // Open a file with listbox widget annotations and load its first page.
   ASSERT_TRUE(OpenDocument("listbox_form.pdf"));
@@ -2480,7 +2516,9 @@ TEST_F(FPDFAnnotEmbedderTest, GetOptionLabelListbox) {
 
   UnloadPage(page);
 }
-
+```
+### GetOptionLabelInvalidAnnotations
+```
 TEST_F(FPDFAnnotEmbedderTest, GetOptionLabelInvalidAnnotations) {
   // Open a file with ink annotations and load its first page.
   ASSERT_TRUE(OpenDocument("annotation_ink_multiple.pdf"));
@@ -2504,7 +2542,9 @@ TEST_F(FPDFAnnotEmbedderTest, GetOptionLabelInvalidAnnotations) {
 
   UnloadPage(page);
 }
-
+```
+### IsOptionSelectedCombobox
+```
 TEST_F(FPDFAnnotEmbedderTest, IsOptionSelectedCombobox) {
   // Open a file with combobox widget annotations and load its first page.
   ASSERT_TRUE(OpenDocument("combobox_form.pdf"));
@@ -2549,7 +2589,9 @@ TEST_F(FPDFAnnotEmbedderTest, IsOptionSelectedCombobox) {
 
   UnloadPage(page);
 }
-
+```
+### IsOptionSelectedListbox
+```
 TEST_F(FPDFAnnotEmbedderTest, IsOptionSelectedListbox) {
   // Open a file with listbox widget annotations and load its first page.
   ASSERT_TRUE(OpenDocument("listbox_form.pdf"));
@@ -2620,7 +2662,9 @@ TEST_F(FPDFAnnotEmbedderTest, IsOptionSelectedListbox) {
 
   UnloadPage(page);
 }
-
+```
+### IsOptionSelectedInvalidAnnotations
+```
 TEST_F(FPDFAnnotEmbedderTest, IsOptionSelectedInvalidAnnotations) {
   // Open a file with multiple form field annotations and load its first page.
   ASSERT_TRUE(OpenDocument("multiple_form_types.pdf"));
@@ -2645,7 +2689,9 @@ TEST_F(FPDFAnnotEmbedderTest, IsOptionSelectedInvalidAnnotations) {
 
   UnloadPage(page);
 }
-
+```
+### GetFontSizeCombobox
+```
 TEST_F(FPDFAnnotEmbedderTest, GetFontSizeCombobox) {
   // Open a file with combobox annotations and load its first page.
   ASSERT_TRUE(OpenDocument("combobox_form.pdf"));
@@ -2679,7 +2725,9 @@ TEST_F(FPDFAnnotEmbedderTest, GetFontSizeCombobox) {
 
   UnloadPage(page);
 }
-
+```
+### GetFontSizeTextField
+```
 TEST_F(FPDFAnnotEmbedderTest, GetFontSizeTextField) {
   // Open a file with textfield annotations and load its first page.
   ASSERT_TRUE(OpenDocument("text_form_multiple.pdf"));
@@ -2717,7 +2765,9 @@ TEST_F(FPDFAnnotEmbedderTest, GetFontSizeTextField) {
 
   UnloadPage(page);
 }
-
+```
+### GetFontSizeInvalidAnnotationTypes
+```
 TEST_F(FPDFAnnotEmbedderTest, GetFontSizeInvalidAnnotationTypes) {
   // Open a file with ink annotations and load its first page.
   ASSERT_TRUE(OpenDocument("annotation_ink_multiple.pdf"));
@@ -2740,7 +2790,9 @@ TEST_F(FPDFAnnotEmbedderTest, GetFontSizeInvalidAnnotationTypes) {
 
   UnloadPage(page);
 }
-
+```
+### GetFontSizeInvalidArguments
+```
 TEST_F(FPDFAnnotEmbedderTest, GetFontSizeInvalidArguments) {
   // Open a file with combobox annotations and load its first page.
   ASSERT_TRUE(OpenDocument("combobox_form.pdf"));
@@ -2760,7 +2812,9 @@ TEST_F(FPDFAnnotEmbedderTest, GetFontSizeInvalidArguments) {
 
   UnloadPage(page);
 }
-
+```
+### GetFontSizeNegative
+```
 TEST_F(FPDFAnnotEmbedderTest, GetFontSizeNegative) {
   // Open a file with textfield annotations and load its first page.
   ASSERT_TRUE(OpenDocument("text_form_negative_fontsize.pdf"));
@@ -2779,7 +2833,9 @@ TEST_F(FPDFAnnotEmbedderTest, GetFontSizeNegative) {
 
   UnloadPage(page);
 }
-
+```
+### IsCheckedCheckbox
+```
 TEST_F(FPDFAnnotEmbedderTest, IsCheckedCheckbox) {
   // Open a file with checkbox and radiobuttons widget annotations and load its
   // first page.
@@ -2795,7 +2851,9 @@ TEST_F(FPDFAnnotEmbedderTest, IsCheckedCheckbox) {
 
   UnloadPage(page);
 }
-
+```
+### IsCheckedCheckboxReadOnly
+```
 TEST_F(FPDFAnnotEmbedderTest, IsCheckedCheckboxReadOnly) {
   // Open a file with checkbox and radiobutton widget annotations and load its
   // first page.
@@ -2811,7 +2869,9 @@ TEST_F(FPDFAnnotEmbedderTest, IsCheckedCheckboxReadOnly) {
 
   UnloadPage(page);
 }
-
+```
+### IsCheckedRadioButton
+```
 TEST_F(FPDFAnnotEmbedderTest, IsCheckedRadioButton) {
   // Open a file with checkbox and radiobutton widget annotations and load its
   // first page.
@@ -2833,7 +2893,9 @@ TEST_F(FPDFAnnotEmbedderTest, IsCheckedRadioButton) {
 
   UnloadPage(page);
 }
-
+```
+### IsCheckedRadioButtonReadOnly
+```
 TEST_F(FPDFAnnotEmbedderTest, IsCheckedRadioButtonReadOnly) {
   // Open a file with checkbox and radiobutton widget annotations and load its
   // first page.
@@ -2855,7 +2917,9 @@ TEST_F(FPDFAnnotEmbedderTest, IsCheckedRadioButtonReadOnly) {
 
   UnloadPage(page);
 }
-
+```
+### IsCheckedInvalidArguments
+```
 TEST_F(FPDFAnnotEmbedderTest, IsCheckedInvalidArguments) {
   // Open a file with checkbox and radiobuttons widget annotations and load its
   // first page.
@@ -2873,7 +2937,9 @@ TEST_F(FPDFAnnotEmbedderTest, IsCheckedInvalidArguments) {
 
   UnloadPage(page);
 }
-
+```
+### IsCheckedInvalidWidgetType
+```
 TEST_F(FPDFAnnotEmbedderTest, IsCheckedInvalidWidgetType) {
   // Open a file with text widget annotations and load its first page.
   ASSERT_TRUE(OpenDocument("text_form.pdf"));
@@ -2888,7 +2954,9 @@ TEST_F(FPDFAnnotEmbedderTest, IsCheckedInvalidWidgetType) {
 
   UnloadPage(page);
 }
-
+```
+### GetFormFieldType
+```
 TEST_F(FPDFAnnotEmbedderTest, GetFormFieldType) {
   ASSERT_TRUE(OpenDocument("multiple_form_types.pdf"));
   FPDF_PAGE page = LoadPage(0);
@@ -2917,7 +2985,9 @@ TEST_F(FPDFAnnotEmbedderTest, GetFormFieldType) {
   }
   UnloadPage(page);
 }
-
+```
+### GetFormFieldValueTextField
+```
 TEST_F(FPDFAnnotEmbedderTest, GetFormFieldValueTextField) {
   ASSERT_TRUE(OpenDocument("text_form_multiple.pdf"));
   FPDF_PAGE page = LoadPage(0);
@@ -2955,7 +3025,8 @@ TEST_F(FPDFAnnotEmbedderTest, GetFormFieldValueTextField) {
   }
   UnloadPage(page);
 }
-
+```
+```
 TEST_F(FPDFAnnotEmbedderTest, GetFormFieldValueComboBox) {
   ASSERT_TRUE(OpenDocument("combobox_form.pdf"));
   FPDF_PAGE page = LoadPage(0);
@@ -2987,7 +3058,8 @@ TEST_F(FPDFAnnotEmbedderTest, GetFormFieldValueComboBox) {
   }
   UnloadPage(page);
 }
-
+```
+```
 TEST_F(FPDFAnnotEmbedderTest, GetFormFieldNameTextField) {
   ASSERT_TRUE(OpenDocument("text_form.pdf"));
   FPDF_PAGE page = LoadPage(0);
@@ -3012,7 +3084,8 @@ TEST_F(FPDFAnnotEmbedderTest, GetFormFieldNameTextField) {
   }
   UnloadPage(page);
 }
-
+```
+```
 TEST_F(FPDFAnnotEmbedderTest, GetFormFieldNameComboBox) {
   ASSERT_TRUE(OpenDocument("combobox_form.pdf"));
   FPDF_PAGE page = LoadPage(0);
@@ -3032,7 +3105,9 @@ TEST_F(FPDFAnnotEmbedderTest, GetFormFieldNameComboBox) {
   }
   UnloadPage(page);
 }
-
+```
+### FocusableAnnotSubtypes
+```
 TEST_F(FPDFAnnotEmbedderTest, FocusableAnnotSubtypes) {
   ASSERT_TRUE(OpenDocument("annots.pdf"));
   FPDF_PAGE page = LoadPage(0);
@@ -3096,7 +3171,9 @@ TEST_F(FPDFAnnotEmbedderTest, FocusableAnnotSubtypes) {
 
   UnloadPage(page);
 }
-
+```
+### FocusableAnnotRendering
+```
 TEST_F(FPDFAnnotEmbedderTest, FocusableAnnotRendering) {
   ASSERT_TRUE(OpenDocument("annots.pdf"));
   FPDF_PAGE page = LoadPage(0);
@@ -3176,7 +3253,9 @@ TEST_F(FPDFAnnotEmbedderTest, FocusableAnnotRendering) {
 
   UnloadPage(page);
 }
-
+```
+### GetLinkFromAnnotation
+```
 TEST_F(FPDFAnnotEmbedderTest, GetLinkFromAnnotation) {
   ASSERT_TRUE(OpenDocument("annots.pdf"));
   FPDF_PAGE page = LoadPage(0);
@@ -3204,7 +3283,9 @@ TEST_F(FPDFAnnotEmbedderTest, GetLinkFromAnnotation) {
 
   UnloadPage(page);
 }
-
+```
+### GetFormControlCountRadioButton
+```
 TEST_F(FPDFAnnotEmbedderTest, GetFormControlCountRadioButton) {
   // Open a file with radio button widget annotations and load its first page.
   ASSERT_TRUE(OpenDocument("click_form.pdf"));
@@ -3228,7 +3309,8 @@ TEST_F(FPDFAnnotEmbedderTest, GetFormControlCountRadioButton) {
 
   UnloadPage(page);
 }
-
+```
+```
 TEST_F(FPDFAnnotEmbedderTest, GetFormControlCountCheckBox) {
   // Open a file with checkbox widget annotations and load its first page.
   ASSERT_TRUE(OpenDocument("click_form.pdf"));
@@ -3243,7 +3325,8 @@ TEST_F(FPDFAnnotEmbedderTest, GetFormControlCountCheckBox) {
 
   UnloadPage(page);
 }
-
+```
+```
 TEST_F(FPDFAnnotEmbedderTest, GetFormControlCountInvalidAnnotation) {
   // Open a file with ink annotations and load its first page.
   ASSERT_TRUE(OpenDocument("annotation_ink_multiple.pdf"));
@@ -3258,7 +3341,8 @@ TEST_F(FPDFAnnotEmbedderTest, GetFormControlCountInvalidAnnotation) {
 
   UnloadPage(page);
 }
-
+```
+```
 TEST_F(FPDFAnnotEmbedderTest, GetFormControlIndexRadioButton) {
   // Open a file with radio button widget annotations and load its first page.
   ASSERT_TRUE(OpenDocument("click_form.pdf"));
@@ -3282,7 +3366,8 @@ TEST_F(FPDFAnnotEmbedderTest, GetFormControlIndexRadioButton) {
 
   UnloadPage(page);
 }
-
+```
+```
 TEST_F(FPDFAnnotEmbedderTest, GetFormControlIndexCheckBox) {
   // Open a file with checkbox widget annotations and load its first page.
   ASSERT_TRUE(OpenDocument("click_form.pdf"));
@@ -3297,7 +3382,8 @@ TEST_F(FPDFAnnotEmbedderTest, GetFormControlIndexCheckBox) {
 
   UnloadPage(page);
 }
-
+```
+```
 TEST_F(FPDFAnnotEmbedderTest, GetFormControlIndexInvalidAnnotation) {
   // Open a file with ink annotations and load its first page.
   ASSERT_TRUE(OpenDocument("annotation_ink_multiple.pdf"));
@@ -3312,7 +3398,8 @@ TEST_F(FPDFAnnotEmbedderTest, GetFormControlIndexInvalidAnnotation) {
 
   UnloadPage(page);
 }
-
+```
+```
 TEST_F(FPDFAnnotEmbedderTest, GetFormFieldExportValueRadioButton) {
   // Open a file with radio button widget annotations and load its first page.
   ASSERT_TRUE(OpenDocument("click_form.pdf"));
@@ -3345,7 +3432,8 @@ TEST_F(FPDFAnnotEmbedderTest, GetFormFieldExportValueRadioButton) {
 
   UnloadPage(page);
 }
-
+```
+```
 TEST_F(FPDFAnnotEmbedderTest, GetFormFieldExportValueCheckBox) {
   // Open a file with checkbox widget annotations and load its first page.
   ASSERT_TRUE(OpenDocument("click_form.pdf"));
@@ -3368,7 +3456,8 @@ TEST_F(FPDFAnnotEmbedderTest, GetFormFieldExportValueCheckBox) {
 
   UnloadPage(page);
 }
-
+```
+```
 TEST_F(FPDFAnnotEmbedderTest, GetFormFieldExportValueInvalidAnnotation) {
   // Open a file with ink annotations and load its first page.
   ASSERT_TRUE(OpenDocument("annotation_ink_multiple.pdf"));
@@ -3385,8 +3474,10 @@ TEST_F(FPDFAnnotEmbedderTest, GetFormFieldExportValueInvalidAnnotation) {
 
   UnloadPage(page);
 }
-
-TEST_F(FPDFAnnotEmbedderTest, Redactannotation) {
+```
+### PolygonAnnotation
+```
+TEST_F(FPDFAnnotEmbedderTest, PolygonAnnotation) {
   ASSERT_TRUE(OpenDocument("redact_annot.pdf"));
   FPDF_PAGE page = LoadPage(0);
   ASSERT_TRUE(page);
@@ -3400,7 +3491,9 @@ TEST_F(FPDFAnnotEmbedderTest, Redactannotation) {
 
   UnloadPage(page);
 }
-
+```
+### PolygonAnnotation
+```
 TEST_F(FPDFAnnotEmbedderTest, PolygonAnnotation) {
   ASSERT_TRUE(OpenDocument("polygon_annot.pdf"));
   FPDF_PAGE page = LoadPage(0);
@@ -3467,7 +3560,9 @@ TEST_F(FPDFAnnotEmbedderTest, PolygonAnnotation) {
 
   UnloadPage(page);
 }
-
+```
+### InkAnnotation
+```
 TEST_F(FPDFAnnotEmbedderTest, InkAnnotation) {
   ASSERT_TRUE(OpenDocument("ink_annot.pdf"));
   FPDF_PAGE page = LoadPage(0);
@@ -3556,7 +3651,9 @@ TEST_F(FPDFAnnotEmbedderTest, InkAnnotation) {
 
   UnloadPage(page);
 }
-
+```
+### LineAnnotation
+```
 TEST_F(FPDFAnnotEmbedderTest, LineAnnotation) {
   ASSERT_TRUE(OpenDocument("line_annot.pdf"));
   FPDF_PAGE page = LoadPage(0);
@@ -3601,7 +3698,9 @@ TEST_F(FPDFAnnotEmbedderTest, LineAnnotation) {
 
   UnloadPage(page);
 }
-
+```
+### AnnotationBorder
+```
 TEST_F(FPDFAnnotEmbedderTest, AnnotationBorder) {
   ASSERT_TRUE(OpenDocument("line_annot.pdf"));
   FPDF_PAGE page = LoadPage(0);
@@ -3657,7 +3756,8 @@ TEST_F(FPDFAnnotEmbedderTest, AnnotationBorder) {
 
   UnloadPage(page);
 }
-
+```
+```
 TEST_F(FPDFAnnotEmbedderTest, AnnotationJavaScript) {
   ASSERT_TRUE(OpenDocument("annot_javascript.pdf"));
   FPDF_PAGE page = LoadPage(0);
@@ -3693,7 +3793,9 @@ TEST_F(FPDFAnnotEmbedderTest, AnnotationJavaScript) {
 
   UnloadPage(page);
 }
-
+```
+### AnnotationBorderRendering
+```
 // Due to https://crbug.com/pdfium/570, the AnnotationBorder test above cannot
 // actually render the line annotations inside line_annot.pdf. For now, use a
 // square annotation in annots.pdf for testing.
@@ -3754,3 +3856,4 @@ TEST_F(FPDFAnnotEmbedderTest, AnnotationBorderRendering) {
   CloseSavedPage(page);
   CloseSavedDocument();
 }
+```
